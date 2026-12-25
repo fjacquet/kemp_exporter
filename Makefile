@@ -6,8 +6,8 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -s -w -X main.version=$(VERSION)
 
 # Pinned tool versions (installed by `make tools`).
-GOLANGCI_VERSION     ?= v2.14.0
-GORELEASER_VERSION   ?= v2.18.0
+GOLANGCI_VERSION     ?= v2.16.0
+GORELEASER_VERSION   ?= v2.20.7
 CYCLONEDX_GOMOD_VERSION ?= latest
 
 .PHONY: all clean clean-dist install tools tools-sbom \
