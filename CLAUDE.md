@@ -12,7 +12,7 @@ documentation — metric catalog, dashboards, deployment guides, ADRs — is at
 `docs/` and published to <https://fjacquet.github.io/kemp_exporter/>.
 
 Module: `github.com/fjacquet/kemp_exporter`. Binary: `kemp_exporter`. Metrics port:
-`9448` (moved from 9447 in v0.2.0; 9447 collided with `nsr_exporter`). OTLP gRPC: `4317`.
+`9448` (not 9447, which is `nsr_exporter`'s). OTLP gRPC: `4317`.
 
 ## Commands
 
@@ -84,6 +84,11 @@ internal/dashboards           dashboard-vs-metric-catalog consistency tests
 
 ## Load-bearing constraints
 
+- **A new HTTP route goes in `config.ReservedURIs` too.** `startServing` builds the
+  mux from that map and fails when the two drift; it also keeps `server.uri` from
+  colliding with a built-in route.
+- **Env references.** `${VAR}` fails when unset; `${VAR:-default}` falls back when
+  unset or empty; a credential reference that resolves to empty is a load error.
 - **Absent, never zero.** A missing, unparseable, or non-finite numeric field
   produces no sample — never a fabricated `0`. Enforced at the single choke point
   `addSample` in `derivations.go`, backed by `models.Num`, which rejects NaN and
@@ -107,8 +112,8 @@ internal/dashboards           dashboard-vs-metric-catalog consistency tests
   retrying a rejected credential against a LoadMaster with account lockout enabled
   locks the account. The JSON transport's single bounded session-refresh-on-401 is
   a deliberate, structural exception (exactly one retried call, no loop).
-- **HTTP server starts before collection.** `run()` in `main.go` starts the HTTP
-  listener first, then the collection loop — `/metrics` and `/health` are reachable
+- **HTTP server starts before collection.** `startServing` in `main.go` starts the
+  HTTP listener first, then the collection loop — `/metrics` and `/health` are reachable
   (health reporting "starting") even before the first collection cycle completes.
 - **Drained backends are excluded in the alert layer, never in the metric.**
   `statusToUp` maps "Disabled" to `0` on purpose: `kemp_*_up` means "is this
