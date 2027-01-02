@@ -26,7 +26,7 @@ export KEMP1_APIKEY='your-read-only-api-key'
 ## Container image
 
 ```bash
-make docker
+make docker VERSION=dev
 docker run -p 9448:9448 \
   -e KEMP1_HOSTNAME='lm-prod-01.example.com' \
   -e KEMP1_APIKEY='your-read-only-api-key' \
@@ -57,7 +57,7 @@ config also hot-reloads on `SIGHUP` or file change.
 
 ## Metrics
 
-33 metrics under the `kemp_` prefix (plus `kemp_exporter_build_info`), covering
+32 metrics under the `kemp_` prefix (plus `kemp_exporter_build_info`), covering
 target reachability, appliance-wide CPU/memory/TPS/traffic totals, per-interface
 counters, and per-virtual-service and per-real-server status/connection/traffic
 metrics. See [`docs/metrics.md`](docs/metrics.md) for the full catalog — every row
