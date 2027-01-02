@@ -20,6 +20,8 @@ section rather than letting it accumulate indefinitely.
 
 - README: the metric count, and the image tag the `docker run` example expects.
 
+## [0.4.6] - 2026-12-25
+
 ### Security
 
 - Move the Go toolchain to 1.27.2 (`go.mod`, `Dockerfile`) to fix the standard library
