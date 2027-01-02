@@ -10,6 +10,8 @@ section rather than letting it accumulate indefinitely.
 
 ## [Unreleased]
 
+## [0.4.7] - 2027-01-02
+
 ### Changed
 
 - Build with Go 1.27.5 and refresh Go modules.
