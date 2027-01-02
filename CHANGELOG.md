@@ -10,6 +10,18 @@ section rather than letting it accumulate indefinitely.
 
 ## [Unreleased]
 
+## [0.4.7] - 2027-01-02
+
+### Changed
+
+- Build with Go 1.27.5 and refresh Go modules.
+
+### Fixed
+
+- README: the metric count, and the image tag the `docker run` example expects.
+
+## [0.4.6] - 2026-12-25
+
 ### Security
 
 - Move the Go toolchain to 1.27.2 (`go.mod`, `Dockerfile`) to fix the standard library
